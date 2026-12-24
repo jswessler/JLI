@@ -7,7 +7,7 @@ JLI fills a unique middle ground between existing lossless and lossy image compr
 
 JLI is fast. Images are compressed in O(n) time for both encoding and decoding.
 
-JLI is dead simple. The full spec is a three-page PDF.
+JLI is dead simple. The full spec fits entirely on this README.
 
 ## Inspiration
 Obviously, I was inspired by QOI. For a while, I messed around with lossy image compression algorithms using some ideas from QOI, before I stumbled on JLI. I'm really happy with how JLI came out, and I hope it finds at least some niche use somewhere! :)
@@ -22,6 +22,7 @@ The JLI format reserves one byte to specify a version number, although the refer
 This repository includes jli_encode.exe and jli_decode.exe which implement the reference encoder and decoder in a user-friendly way.
 
 .\jli_encode.exe <input-image> <output.jli> [--quality 0..13] [--reverse 0..3] [--rgb] [--huffman]
+
 .\jli_decode.exe <input.jli> <output.png>
 
 ## Performance
@@ -34,7 +35,7 @@ The following data was collected from ~1000 benchmark images.
 ## Specification
 (This is an initial version of the spec. I will add more detail later)
 
-A JLI file consists of a 20-byte header, followed by any number of data blocks and a 4-byte end marker.
+A JLI file consists of a 18-byte header, followed by any number of data blocks and a 4-byte end marker.
 ### Header
 
 4-byte magic “JLIf”
@@ -55,6 +56,8 @@ Images are encoded in a way controlled by the R parameter in the settings. By de
 	If R=1, then odd-numbered rows are flipped horizontally before encoding.
 	If R=2, then the pixels are shifted in a spiral orientation.
 
+After encoding, the bitstream may be huffman encoded as well.
+
 The decoder and encoder start with the first pixel as specified in the header. Pixels are encoded as:
 
 - A run of the previous pixel
@@ -67,7 +70,7 @@ Images are always 32 bits (RGBA) internally. If there is no transparency, A is a
 A running array[48] (zero initialized) of previously seen pixel values is maintained by the encoder and decoder. Each pixel that is seen is put into this array at the given hash function:
 - indexPos=(r*5+g*7+b*15+a*21) % 48
 
-A running array[16] (-1 initialized) of previously issued Large Code commands is maintained by the encoder and decoder. Each Large Code command is inserted into the start of the array, and the last one is removed.
+A running array[14] (-1 initialized) of previously issued Large Code commands is maintained by the encoder and decoder. Each Large Code command is inserted into the start of the array, and the last one is removed.
 
 Each block starts with a tag, followed by a number of data bits. All blocks are byte-aligned.
 
