@@ -29,6 +29,8 @@ The following data was collected from ~1000 benchmark images.
 
 ![JLI Performance](https://github.com/user-attachments/assets/e78bdaf3-5a53-4273-b161-4077dee2ae8e)
 
+![JLI Charts](https://github.com/user-attachments/assets/2739b845-ba26-425e-ab74-46e6af1c1772)
+
 ## Specification
 (This is an initial version of the spec. I will add more detail later)
 
