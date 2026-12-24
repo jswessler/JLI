@@ -1,4 +1,6 @@
 # JLI
+![JLI Logo](https://github.com/user-attachments/assets/11087289-967d-4459-8d7e-2fc79a02f12e)
+
 JLI is a lossy, fast, and dead simple image compression algorithm.
 
 JLI fills a unique middle ground between existing lossless and lossy image compression algorithms. JLI compresses about 40% better than PNG for most images with significantly less degradation than JPG's highest quality mode.
