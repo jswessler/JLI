@@ -24,6 +24,11 @@ This repository includes jli_encode.exe and jli_decode.exe which implement the r
 .\jli_encode.exe <input-image> <output.jli> [--quality 0..13] [--reverse 0..3] [--rgb] [--huffman]
 .\jli_decode.exe <input.jli> <output.png>
 
+## Performance
+The following data was collected from ~1000 benchmark images.
+
+![JLI Performance](https://github.com/user-attachments/assets/e78bdaf3-5a53-4273-b161-4077dee2ae8e)
+
 ## Specification
 (This is an initial version of the spec. I will add more detail later)
 
